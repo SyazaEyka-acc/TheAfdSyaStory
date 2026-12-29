@@ -918,18 +918,11 @@
 
                     try {
                         if (WEDDING_CONFIG.wishesScriptUrl) {
-                            const formData = new URLSearchParams();
-                            formData.append("name", name);
-                            formData.append("message", message);
-
-                            await fetch(WEDDING_CONFIG.wishesScriptUrl, {
-                                method: "POST",
-                                mode: "no-cors",
-                                body: formData
-                            });
+                            const submitUrl = `${WEDDING_CONFIG.wishesScriptUrl}?action=add&name=${encodeURIComponent(name)}&message=${encodeURIComponent(message)}&t=${Date.now()}`;
+                            await fetch(submitUrl);
                             wishStatus.textContent = "Terima kasih! Ucapan anda telah disimpan.";
                             wishForm.reset();
-                            setTimeout(loadWishes, 1800);
+                            setTimeout(loadWishes, 1200);
                         } else {
                             // Mode Demo (belum ada URL Google Sheets)
                             WEDDING_CONFIG.wishes.unshift({ name, message });

@@ -652,22 +652,6 @@
             <h2 class="font-serif-elegant text-3xl font-semibold text-[#590D22] mb-6">Hubungi Kami</h2>
 
             <div class="space-y-3 max-w-sm mx-auto">
-                <!-- Shaffim (Angah) -->
-                <div class="flex items-center justify-between bg-[#FFF9F2] border border-[#E5C9C0] rounded-2xl px-4 py-3 shadow-sm">
-                    <div class="text-left">
-                        <p class="font-serif-elegant text-lg font-semibold text-[#590D22] leading-tight">Shaffim (Angah)</p>
-                        <p class="text-xs text-[#6B3A42]">+6018-948 9018</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <a href="tel:+60189489018" aria-label="Telefon Shaffim" class="w-9 h-9 rounded-full bg-[#F3E5DA] hover:bg-[#E5C9C0] text-[#590D22] flex items-center justify-center transition-colors">
-                            <i data-lucide="phone" class="w-4 h-4"></i>
-                        </a>
-                        <a href="https://wa.me/60189489018" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Shaffim" class="w-9 h-9 rounded-full bg-[#800F2F] hover:bg-[#B8757A] text-[#FFF9F2] flex items-center justify-center transition-colors">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-
                 <!-- Hanis (Along) -->
                 <div class="flex items-center justify-between bg-[#FFF9F2] border border-[#E5C9C0] rounded-2xl px-4 py-3 shadow-sm">
                     <div class="text-left">
@@ -679,6 +663,22 @@
                             <i data-lucide="phone" class="w-4 h-4"></i>
                         </a>
                         <a href="https://wa.me/60199093190" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hanis" class="w-9 h-9 rounded-full bg-[#800F2F] hover:bg-[#B8757A] text-[#FFF9F2] flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shaffi (Angah) -->
+                <div class="flex items-center justify-between bg-[#FFF9F2] border border-[#E5C9C0] rounded-2xl px-4 py-3 shadow-sm">
+                    <div class="text-left">
+                        <p class="font-serif-elegant text-lg font-semibold text-[#590D22] leading-tight">Shaffi (Angah)</p>
+                        <p class="text-xs text-[#6B3A42]">+6018-948 9018</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="tel:+60189489018" aria-label="Telefon Shaffi" class="w-9 h-9 rounded-full bg-[#F3E5DA] hover:bg-[#E5C9C0] text-[#590D22] flex items-center justify-center transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/60189489018" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Shaffi" class="w-9 h-9 rounded-full bg-[#800F2F] hover:bg-[#B8757A] text-[#FFF9F2] flex items-center justify-center transition-colors">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -879,7 +879,8 @@
             const loadWishes = async () => {
                 if (WEDDING_CONFIG.wishesScriptUrl) {
                     try {
-                        const res = await fetch(WEDDING_CONFIG.wishesScriptUrl);
+                        const url = `${WEDDING_CONFIG.wishesScriptUrl}?t=${Date.now()}`;
+                        const res = await fetch(url);
                         const data = await res.json();
                         if (Array.isArray(data)) {
                             renderWishes(data.reverse()); // Yang terbaru di atas

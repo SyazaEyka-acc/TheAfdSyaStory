@@ -646,6 +646,46 @@
             </div>
         </section>
 
+        <!-- Hubungi Kami Section -->
+        <section class="px-6 py-12 bg-[#F3E5DA]/60 border-t border-[#E5C9C0] text-center reveal">
+            <p class="text-xs uppercase tracking-[0.25em] text-[#B8757A] mb-2">Sebarang Pertanyaan</p>
+            <h2 class="font-serif-elegant text-3xl font-semibold text-[#590D22] mb-6">Hubungi Kami</h2>
+
+            <div class="space-y-3 max-w-sm mx-auto">
+                <!-- Shaffim (Angah) -->
+                <div class="flex items-center justify-between bg-[#FFF9F2] border border-[#E5C9C0] rounded-2xl px-4 py-3 shadow-sm">
+                    <div class="text-left">
+                        <p class="font-serif-elegant text-lg font-semibold text-[#590D22] leading-tight">Shaffim (Angah)</p>
+                        <p class="text-xs text-[#6B3A42]">+6018-948 9018</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="tel:+60189489018" aria-label="Telefon Shaffim" class="w-9 h-9 rounded-full bg-[#F3E5DA] hover:bg-[#E5C9C0] text-[#590D22] flex items-center justify-center transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/60189489018" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Shaffim" class="w-9 h-9 rounded-full bg-[#800F2F] hover:bg-[#B8757A] text-[#FFF9F2] flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hanis (Along) -->
+                <div class="flex items-center justify-between bg-[#FFF9F2] border border-[#E5C9C0] rounded-2xl px-4 py-3 shadow-sm">
+                    <div class="text-left">
+                        <p class="font-serif-elegant text-lg font-semibold text-[#590D22] leading-tight">Hanis (Along)</p>
+                        <p class="text-xs text-[#6B3A42]">+6019 9093190</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="tel:+60199093190" aria-label="Telefon Hanis" class="w-9 h-9 rounded-full bg-[#F3E5DA] hover:bg-[#E5C9C0] text-[#590D22] flex items-center justify-center transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/60199093190" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hanis" class="w-9 h-9 rounded-full bg-[#800F2F] hover:bg-[#B8757A] text-[#FFF9F2] flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- I. Closing Section -->
         <footer class="px-8 py-16 text-center bg-[#F3E5DA] border-t border-[#E5C9C0] text-[#590D22]">
             <p class="text-xs leading-relaxed text-[#6B3A42] max-w-xs mx-auto mb-6 closing-message"></p>
@@ -685,7 +725,7 @@
             groomShortName: "Afdzal",
             brideFullName: "NURUL SYASYA BINTI SAMSUL",
             groomFullName: "AFDZAL AYMAN BIN ANUAR",
-            brideParents: "Encik Samsul Bin Bahari & Puan Habibah Binti Hanafi",
+            brideParents: "Encik SamsuL Bin Bahari & Puan Habibah Binti Hanafi",
             groomParents: "Encik Anuar Bin Ariffin & Puan Rosnani Binti Zainuddin",
 
             // Tarikh untuk paparan
@@ -877,15 +917,18 @@
 
                     try {
                         if (WEDDING_CONFIG.wishesScriptUrl) {
+                            const formData = new URLSearchParams();
+                            formData.append("name", name);
+                            formData.append("message", message);
+
                             await fetch(WEDDING_CONFIG.wishesScriptUrl, {
                                 method: "POST",
                                 mode: "no-cors",
-                                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                                body: JSON.stringify({ name, message })
+                                body: formData
                             });
                             wishStatus.textContent = "Terima kasih! Ucapan anda telah disimpan.";
                             wishForm.reset();
-                            setTimeout(loadWishes, 1500);
+                            setTimeout(loadWishes, 1800);
                         } else {
                             // Mode Demo (belum ada URL Google Sheets)
                             WEDDING_CONFIG.wishes.unshift({ name, message });
